@@ -1,15 +1,27 @@
 #!/bin/bash
 
+# ディレクトリをリンクする。リンク先が実ディレクトリなら退避してから貼る
+link_dir() {
+  local src=$1 dest=$2
+  if [ -d "$dest" ] && [ ! -L "$dest" ]; then
+    local backup="$dest.bak.$(date +%Y%m%d%H%M%S)"
+    mv "$dest" "$backup"
+    echo "moved existing $dest to $backup"
+  fi
+  ln -sfhi "$src" "$dest"
+}
+
 abspath=$(pwd)
 ln -sfi $abspath/.vimrc ~/.vimrc
-ln -sfi $abspath/.vim ~/.vim
+link_dir "$abspath/.vim" ~/.vim
 ln -sfi $abspath/.zshrc ~/.zshrc
 ln -sfi $abspath/.zshenv ~/.zshenv
-ln -sfi $abspath/.config/sheldon/plugins.toml ~/.config/sheldon/plugins.toml
-ln -sfi $abspath/.config/ghostty/config.ghostty ~/.config/ghostty/config.ghostty
-ln -sfi $abspath/.config/yazi ~/.config
-ln -sfi $abspath/.config/nvim ~/.config
-ln -sfi $abspath/.config/ccstatusline ~/.config
-ln -sfi $abspath/.config/cmux ~/.config
+mkdir -p ~/.config
+link_dir "$abspath/.config/sheldon" ~/.config/sheldon
+link_dir "$abspath/.config/ghostty" ~/.config/ghostty
+link_dir "$abspath/.config/yazi" ~/.config/yazi
+link_dir "$abspath/.config/nvim" ~/.config/nvim
+link_dir "$abspath/.config/ccstatusline" ~/.config/ccstatusline
+link_dir "$abspath/.config/cmux" ~/.config/cmux
 
 echo 'done'
