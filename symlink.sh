@@ -23,5 +23,9 @@ link_dir "$abspath/.config/yazi" ~/.config/yazi
 link_dir "$abspath/.config/nvim" ~/.config/nvim
 link_dir "$abspath/.config/ccstatusline" ~/.config/ccstatusline
 link_dir "$abspath/.config/cmux" ~/.config/cmux
+mkdir -p ~/.claude/skills
+ln -sfi $abspath/claude/CLAUDE.md ~/.claude/CLAUDE.md
+link_dir "$abspath/claude/skills/html-explainer" ~/.claude/skills/html-explainer
+link_dir "$abspath/claude/skills/wt-worktree-workflow" ~/.claude/skills/wt-worktree-workflow
 
 echo 'done'
